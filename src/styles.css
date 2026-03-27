@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    color: #111;
+}
+
+#root {
+  width: 100%;
+}
+
+.top-header {
+    background-color: #24364d;
+    color: white;
+    text-align: center;
+    padding: 34px 20px 38px;
+}
+
+.top-header h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.controls-bar {
+    background-color: #2f4560;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 10px 20px;
+    flex-wrap: wrap;
+}
+
+#searchInput,
+#sortSelect {
+    width: 180px;
+    height: 40px;
+    font-size: 1rem;
+    border: 2px solid #3f6ea2;
+    border-radius: 10px;
+    padding: 0 14px;
+    outline: none;
+    background-color: white;
+
+}
+
+main {
+    width: 100%;
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    padding: 24px 22px 10px;
+}
+
+.movie-card {
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    padding: 16px 22px 30px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.movie-card h2 {
+    font-size: 1.05rem;
+    margin: 8px 0 10px;
+    line-height: 1.25;
+    font-weight: 700;
+    min-height: 54px;
+}
+
+.movie-card p {
+    font-size: 0.9rem;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.status-message {
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 10px;
+    color: #444;
+    min-height: 24px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 26px 20px 36px;
+}
+
+.pagination button {
+    background-color: #4A90D9;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.pagination button:disabled {
+    background-color: #4A90D9;
+    color: white;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+#pageNumber {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+@media (max-width: 1400px) {
+    .movie-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .top-header h1 {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top-header h1 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #searchInput,
+    #sortSelect {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .controls-bar {
+        flex-direction: column;
+    }
+}
